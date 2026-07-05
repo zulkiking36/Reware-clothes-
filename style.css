@@ -1,0 +1,366 @@
+/* Color Palette Variables */
+:root {
+    --primary-purple: #230831;
+    --accent-gold: #e5ad53;
+    --light-bg: #faf9f6;
+    --text-dark: #333333;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-bg);
+    color: var(--text-dark);
+    overflow-x: hidden; /* Mobile standard fixing */
+}
+
+/* Top Bar */
+.top-bar {
+    background-color: var(--primary-purple);
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 8px 5%;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    gap: 10px;
+}
+.top-bar-right {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+/* Header */
+.header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 20px 5%;
+    background: #fff;
+    gap: 15px;
+}
+.logo {
+    min-width: 150px;
+}
+.logo-main { font-size: 28px; font-weight: bold; color: var(--primary-purple); }
+.logo-sub { font-size: 28px; font-weight: bold; color: var(--accent-gold); }
+.logo-tag { margin: 0; font-size: 11px; letter-spacing: 2px; color: #777; }
+
+.search-bar {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    order: 3; /* Mobile par search bar niche lane ke liye */
+}
+.search-bar input {
+    width: 100%;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 20px 0 0 20px;
+    outline: none;
+}
+.search-bar button {
+    background: var(--primary-purple);
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 0 20px 20px 0;
+    cursor: pointer;
+}
+
+.header-icons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+.header-icons span {
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.badge {
+    background: var(--accent-gold);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-size: 10px;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 0 5%;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    overflow-x: auto; /* Mobile par menu scroll ho sake */
+    white-space: nowrap;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+}
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    padding: 15px 12px;
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+}
+.nav-links a.all-cats {
+    background: var(--primary-purple);
+    color: white;
+    margin-right: 10px;
+}
+.btn-rent-now {
+    background: var(--accent-gold);
+    color: white;
+    text-decoration: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+/* Hero Section */
+.hero {
+    min-height: 400px;
+    background-size: cover;
+    background-position: center;
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 40px 5%;
+    position: relative;
+}
+.hero-content {
+    max-width: 600px;
+    width: 100%;
+}
+.hero-content h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+.hero-content .highlight {
+    color: var(--accent-gold);
+}
+.hero-content p {
+    font-size: 14px;
+}
+.hero-btns {
+    margin-top: 25px;
+    margin-bottom: 35px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.btn-primary, .btn-secondary {
+    display: inline-block;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    font-size: 14px;
+    text-align: center;
+}
+.btn-primary {
+    background: var(--accent-gold);
+    color: #000;
+}
+.btn-secondary {
+    border: 2px solid white;
+    color: white;
+}
+.features-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    font-size: 11px;
+    opacity: 0.9;
+    background: rgba(0,0,0,0.4);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+/* Section Common Styling */
+.section-container {
+    padding: 40px 5%;
+}
+.section-title {
+    text-align: center;
+    font-size: 24px;
+    color: var(--primary-purple);
+    position: relative;
+    margin-bottom: 30px;
+}
+.section-title::after {
+    content: '♦';
+    display: block;
+    color: var(--accent-gold);
+    font-size: 14px;
+}
+
+/* Category Grid */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+.category-card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    text-align: center;
+}
+.category-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+}
+.cat-info {
+    padding: 15px;
+}
+.cat-info h3 { margin: 5px 0; font-size: 16px; }
+.cat-info a { color: var(--text-dark); text-decoration: none; font-size: 12px; font-weight: bold;}
+
+/* Products Section */
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 25px;
+    padding-bottom: 5px;
+}
+.btn-view-all {
+    background: none;
+    border: 1px solid #ccc;
+    padding: 5px 15px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+.product-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.prod-img-wrap {
+    position: relative;
+}
+.prod-img-wrap img { width: 100%; height: 240px; object-fit: cover;}
+.wishlist-btn {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: white; border: none;
+    border-radius: 50%; width: 30px; height: 30px;
+    cursor: pointer;
+}
+.product-details { padding: 12px; }
+.product-details h4 { margin: 0 0 8px 0; font-size: 14px; }
+.price { color: #000; font-weight: bold; font-size: 16px; margin: 5px 0;}
+.per-day { font-size: 11px; color: #777; font-weight: normal; }
+.rating { color: #ffcc00; font-size: 11px; margin-bottom: 12px;}
+.rating-num { color: #777; }
+.btn-product-rent {
+    width: 100%;
+    background: var(--primary-purple);
+    color: white;
+    border: none;
+    padding: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Footer Section */
+footer {
+    background: #110418;
+    color: white;
+    padding: 40px 5%;
+    margin-top: 50px;
+}
+.footer-promo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 25px;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+.footer-promo > div {
+    flex: 1 1 150px;
+    text-align: center;
+    font-size: 13px;
+}
+.promo-box {
+    border: 2px dashed var(--accent-gold);
+    padding: 10px 20px;
+    border-radius: 5px;
+    min-width: 200px;
+}
+.promo-box .code { color: var(--accent-gold); font-weight: bold; }
+
+.footer-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 30px;
+}
+.footer-links-grid h4 {
+    color: var(--accent-gold);
+    margin-bottom: 15px;
+    font-size: 16px;
+}
+.footer-links-grid a {
+    display: block;
+    color: #ccc;
+    text-decoration: none;
+    margin-bottom: 8px;
+    font-size: 13px;
+}
+.footer-links-grid p { font-size: 13px; color: #ccc; margin: 5px 0; }
+
+/* =======================================================
+   MEDIA QUERIES (FOR DESKTOP RESPONSIVENESS)
+   ======================================================= */
+@media (min-width: 769px) {
+    .search-bar {
+        order: unset; /* Desktop par search center me chali jayegi */
+        width: 40%;
+    }
+    .hero-content h1 {
+        font-size: 45px;
+    }
+    .hero-content p {
+        font-size: 16px;
+    }
+    .products-grid {
+        grid-template-columns: repeat(6, 1fr); /* Desktop par exact 6 items ek line me */
+    }
+    .category-grid {
+        grid-template-columns: repeat(6, 1fr); /* Desktop par exact 6 categories ek line me */
+    }
+    .footer-links-grid {
+        grid-template-columns: 2fr 1fr 1fr 1fr; /* Desktop wide view footer */
+    }
+}
